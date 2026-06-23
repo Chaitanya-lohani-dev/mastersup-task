@@ -1,56 +1,219 @@
-# Welcome to your Expo app 👋
+# MastersUp Student Onboarding App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native application built with Expo and Supabase that provides Google Authentication, student onboarding, and personalized dashboard functionality.
 
-## Get started
+## Features
 
-1. Install dependencies
+### Authentication
 
-   ```bash
-   npm install
-   ```
+* Google OAuth Login using Supabase Auth
+* Secure user session management
+* Automatic login persistence
 
-2. Start the app
+### Student Onboarding
 
-   ```bash
-   npx expo start
-   ```
+* Full Name collection
+* Course selection
 
-In the output, you'll find options to open the app in a
+  * M.Tech
+  * M.Sc
+  * MBA
+  * MCA
+* Exam selection based on course
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+  * GATE
+  * CUET PG
+  * IIT JAM
+  * CAT
+  * XAT
+  * NIMCET
+* Subject selection
+* Target year selection
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Dashboard
 
-## Get a fresh project
+* Personalized welcome screen
+* Displays selected:
 
-When you're ready, run:
+  * Course
+  * Exam
+  * Subject
+  * Target Year
 
-```bash
-npm run reset-project
+### Database
+
+* Supabase integration
+* User onboarding data storage
+* Real-time cloud database
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* React Native
+* Expo
+* Expo Router
+* TypeScript
+
+### Backend / Database
+
+* Supabase
+* Supabase Authentication
+* PostgreSQL (via Supabase)
+
+### Authentication
+
+* Google OAuth
+* Supabase Auth
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── index.tsx
+│   ├── onboarding.tsx
+│   ├── dashboard.tsx
+│   └── _layout.tsx
+│
+├── lib/
+│   └── supabase.ts
+│
+├── components/
+├── constants/
+└── hooks/
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+## Environment Variables
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Create a `.env` file in the root directory.
 
-## Learn more
+```env
+EXPO_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL
 
-To learn more about developing your project with Expo, look at the following resources:
+EXPO_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## Supabase Setup
 
-Join our community of developers creating universal apps.
+1. Create a Supabase project.
+2. Enable Google Authentication.
+3. Create a `users` table.
+4. Add your Google OAuth credentials.
+5. Configure redirect URLs.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Example users table:
+
+```sql
+create table users (
+  id bigint generated always as identity primary key,
+  name text,
+  course text,
+  exam text,
+  subject text,
+  target_year text,
+  created_at timestamp default now()
+);
+```
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/your-username/mastersup-student-onboarding.git
+```
+
+Move into the project directory:
+
+```bash
+cd mastersup-student-onboarding
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the project:
+
+```bash
+npm run web
+```
+
+---
+
+## Demo Flow
+
+```text
+Google Login
+      ↓
+Onboarding
+      ↓
+Course Selection
+      ↓
+Exam Selection
+      ↓
+Subject Selection
+      ↓
+Target Year Selection
+      ↓
+Save to Supabase
+      ↓
+Dashboard
+```
+
+---
+
+## Notes
+
+This project was developed as part of a technical assignment for MastersUp.
+
+The application has been tested primarily using Expo Web due to Expo Go SDK compatibility differences across Android devices.
+
+Recommended command for review:
+
+```bash
+npm run web
+```
+
+---
+
+## Future Improvements
+
+* Dashboard data fetched directly from Supabase
+* User profile management
+* Logout functionality
+* Progress tracking
+* Exam-specific recommendations
+* Mock test integration
+* Analytics dashboard
+
+---
+
+## Author
+
+**Chaitanya Lohani**
+
+Backend & Infrastructure Engineer
+
+* React Native
+* Node.js
+* Express.js
+* PostgreSQL
+* Supabase
+* Docker
+* System Design
+
+GitHub: https://github.com/chaitanya-lohani
